@@ -1,6 +1,6 @@
 {
   "buildCommand": "npm run build:vercel",
-  "outputDirectory": "dist/quickbuy-storefront",
+  "outputDirectory": "dist/quickbuy-storefront/browser",
   "rewrites": [
     {
       "source": "/(.*)",
