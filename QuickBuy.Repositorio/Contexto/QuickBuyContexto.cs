@@ -23,6 +23,10 @@ namespace QuickBuy.Repositorio.Contexto
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Usuario>().Ignore(u => u._mensagensValidacao);
+            modelBuilder.Entity<Produto>().Ignore(p => p._mensagensValidacao);
+            modelBuilder.Entity<Pedido>().Ignore(p => p._mensagensValidacao);
+            modelBuilder.Entity<ItemPedido>().Ignore(i => i._mensagensValidacao);
             /// classes de mapeamento aqui...
             modelBuilder.ApplyConfiguration(new UsuarioConfiguration());
             modelBuilder.ApplyConfiguration(new ProdutoConfiguration());
