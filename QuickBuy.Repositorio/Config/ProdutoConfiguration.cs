@@ -16,14 +16,24 @@ namespace QuickBuy.Repositorio.Config
             builder
                 .Property(p => p.Nome)
                 .IsRequired()
-                .HasMaxLength(50);
+                .HasMaxLength(120);
             builder
             .Property(p => p.Descricao)
             .IsRequired()
             .HasMaxLength(400);
             builder
             .Property(p => p.Preco)
-            .IsRequired();
+            .IsRequired()
+            .HasColumnType("decimal(10,2)");
+
+            builder
+            .Property(p => p.Categoria)
+            .IsRequired()
+            .HasMaxLength(32);
+
+            builder
+            .Property(p => p.ImagemUrl)
+            .HasMaxLength(500);
             
             
 

@@ -19,9 +19,6 @@ namespace QuickBuy.Repositorio.Config
             builder
                 .Property(i => i.Quantidade)
                 .IsRequired();
-            builder
-                .Property(i => i._mensagensValidacao)
-                .IsRequired();
         }
     }
 }

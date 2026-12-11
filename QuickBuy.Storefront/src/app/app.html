@@ -1,0 +1,194 @@
+<div class="store-shell">
+  <div class="ticker" aria-label="Informações da loja">
+    <span>GARIMPO URBANO</span>
+    <span>ACHADOS PRA VIDA REAL</span>
+    <span>COMPRA DEMONSTRATIVA · SEM PAGAMENTO</span>
+    <span>GARIMPO URBANO</span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QuickBuy, página inicial">
+      <span class="brand-mark">QB<span>.</span></span>
+      <span class="brand-caption">QUICK<br>BUY CLUB</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#catalogo">GARIMPOS</a>
+      <a href="#manifesto">O CLUBE</a>
+    </nav>
+
+    <button class="cart-trigger" type="button" (click)="openCart(cartDialog)">
+      SACOLA <span class="cart-count">{{ cartCount() }}</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="manifesto" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> CURADORIA URBANA · QB Nº 01</p>
+        <h1 id="hero-title">A rua dita.<br><em>Você escolhe.</em></h1>
+        <p class="hero-description">
+          Peças, tecnologia e achados com personalidade. Sem vitrine engessada —
+          só coisas boas que merecem outro olhar.
+        </p>
+        <a class="hero-button" href="#catalogo">ENTRAR NO GARIMPO <span aria-hidden="true">↓</span></a>
+        <div class="hero-note">
+          <span class="hero-note-mark">QB/01</span>
+          <span>GARIMPO INDEPENDENTE<br>ESCOLHAS SEM PRESSA</span>
+        </div>
+      </div>
+
+      <div class="hero-collage" aria-hidden="true">
+        <figure class="hero-photo hero-photo-main">
+          <img src="/images/products/bmx-01.jpg" alt="">
+          <figcaption>MOVE DIFFERENT <span>01 / 03</span></figcaption>
+        </figure>
+        <figure class="hero-photo hero-photo-shoe">
+          <img src="/images/products/sneaker-02.jpg" alt="">
+        </figure>
+        <figure class="hero-photo hero-photo-tech">
+          <img src="/images/products/phone-02.jpg" alt="">
+        </figure>
+        <span class="collage-sticker">BOM<br>ACHADO<br>≠ SORTE</span>
+        <span class="collage-coordinate">38°43' N<br>GARIMPO LOCAL</span>
+      </div>
+      <span class="hero-side-label" aria-hidden="true">QUICKBUY · OBJECTS WITH ATTITUDE</span>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-index">01</span> A SELEÇÃO DA VEZ</p>
+          <h2 id="catalog-title">Peças com<br><em>outra história.</em></h2>
+        </div>
+        <p class="catalog-intro">
+          Uma seleção demonstrativa de tênis, BMX, tecnologia e achados.
+          Passeia, filtra e monta tua sacola.
+        </p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="category-list" role="group" aria-label="Filtrar por categoria">
+          @for (category of categories; track category.id) {
+            <button
+              class="category-chip"
+              [class.is-active]="selectedCategory() === category.id"
+              type="button"
+              (click)="selectedCategory.set(category.id)">
+              {{ category.label }}
+            </button>
+          }
+        </div>
+        <label class="search-box">
+          <span class="search-label">BUSCAR</span>
+          <input type="search" placeholder="O que você procura?" [value]="searchTerm()" (input)="onSearch($event)">
+          <span class="search-icon" aria-hidden="true">↗</span>
+        </label>
+      </div>
+
+      @if (isLoading()) {
+        <div class="catalog-message" role="status">Preparando o garimpo...</div>
+      } @else if (loadError()) {
+        <div class="catalog-message catalog-error" role="alert">
+          <p>{{ loadError() }}</p>
+          <button class="retry-button" type="button" (click)="loadProducts()">TENTAR DE NOVO</button>
+        </div>
+      } @else if (filteredProducts().length === 0) {
+        <div class="catalog-message" role="status">Nenhum achado por aqui. Tenta outra busca.</div>
+      } @else {
+        <div class="product-grid">
+          @for (product of filteredProducts(); track product.id; let index = $index) {
+            <article class="product-card">
+              <div class="product-photo-wrap">
+                @if (productImage(product); as imageSrc) {
+                  <img class="product-photo" [src]="imageSrc" [alt]="product.nome" loading="lazy" decoding="async">
+                } @else {
+                  <div class="photo-missing" role="img" [attr.aria-label]="'Foto não disponível para ' + product.nome">
+                    FOTO<br>NÃO DISPONÍVEL
+                  </div>
+                }
+                <span class="product-index">QB / {{ (index + 1).toString().padStart(2, '0') }}</span>
+                <span class="product-category">{{ categoryLabel(product.categoria) }}</span>
+                <span class="photo-corner" aria-hidden="true">↗</span>
+              </div>
+              <div class="product-info">
+                <div class="product-title-row">
+                  <h3>{{ product.nome }}</h3>
+                  <span class="product-price">{{ product.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+                </div>
+                <p>{{ product.descricao }}</p>
+                <button class="add-button" type="button" (click)="addToCart(product)">
+                  <span>ADICIONAR À SACOLA</span><span aria-hidden="true">+</span>
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+
+      <p class="catalog-footnote">* VITRINE DE DEMONSTRAÇÃO · PEDIDOS E PAGAMENTOS DESATIVADOS</p>
+    </section>
+
+    <section class="closing-note" aria-label="Manifesto QuickBuy">
+      <span class="closing-star" aria-hidden="true">✳</span>
+      <p>Menos rolagem.<br><em>Mais personalidade.</em></p>
+      <span class="closing-stamp">QB<br>CLUB</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#">QUICKBUY<span>®</span></a>
+    <span>GARIMPO URBANO · DEMO 2026</span>
+    <a href="#manifesto">VOLTAR AO TOPO ↑</a>
+  </footer>
+</div>
+
+<dialog #cartDialog class="cart-dialog" (click)="closeCartOnBackdrop($event, cartDialog)" (close)="isCartOpen.set(false)">
+  <div class="cart-panel">
+    <header class="cart-header">
+      <div>
+        <p class="eyebrow">QB CLUB · SUA SELEÇÃO</p>
+        <h2>Sacola<span>.</span></h2>
+      </div>
+      <button class="cart-close" type="button" aria-label="Fechar sacola" (click)="cartDialog.close()">×</button>
+    </header>
+
+    @if (cart().length === 0) {
+      <div class="cart-empty">
+        <span class="empty-mark">QB</span>
+        <p>Ainda não tem achado por aqui.</p>
+        <button type="button" class="continue-shopping" (click)="cartDialog.close()">VOLTAR AO GARIMPO</button>
+      </div>
+    } @else {
+      <div class="cart-items">
+        @for (item of cart(); track item.id) {
+          <article class="cart-item">
+            <div class="cart-item-art">
+              @if (productImage(item); as imageSrc) {
+                <img [src]="imageSrc" [alt]="item.nome" loading="lazy">
+              } @else {
+                <span class="photo-missing" aria-hidden="true">QB</span>
+              }
+            </div>
+            <div class="cart-item-info">
+              <h3>{{ item.nome }}</h3>
+              <p>{{ item.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+              <div class="quantity-control" [attr.aria-label]="'Quantidade: ' + item.quantity">
+                <button type="button" [attr.aria-label]="'Diminuir quantidade de ' + item.nome" (click)="changeQuantity(item.id, -1)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" [attr.aria-label]="'Aumentar quantidade de ' + item.nome" (click)="changeQuantity(item.id, 1)">+</button>
+              </div>
+            </div>
+            <strong class="cart-line-total">{{ (item.preco * item.quantity) | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+          </article>
+        }
+      </div>
+      <div class="cart-summary">
+        <span>SUBTOTAL DEMONSTRATIVO</span>
+        <strong>{{ cartTotal() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+      </div>
+      <p class="cart-disclaimer">Esta é uma demonstração. Nenhum pedido ou pagamento será realizado.</p>
+      <button class="continue-shopping" type="button" (click)="cartDialog.close()">CONTINUAR GARIMPANDO</button>
+    }
+  </div>
+</dialog>
